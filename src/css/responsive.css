@@ -1,0 +1,205 @@
+/* =============================================================
+   responsive.css · shared geometry, progressive-enhancement
+   fallbacks and breakpoint refinements (mobile-first)
+   ============================================================= */
+
+/* ---------- Shared geometry overrides ---------- */
+.deck__card { left: 50%; width: min(100% - 6px, 640px); transform: translateX(-50%); }
+
+/* ---------- No-JS / progressive enhancement fallbacks ---------- */
+.no-js .reveal { opacity: 1; transform: none; }
+.no-js .week__panel { height: auto; }
+.no-js .qa__a { height: auto; }
+.no-js .deck__stage { height: auto; display: grid; gap: 16px; }
+.no-js .deck__card { position: relative; left: auto; transform: none; opacity: 1; }
+.no-js .nav__links { display: none; }
+
+/* =============================================================
+   560px — large phones
+   ============================================================= */
+@media (min-width: 560px) {
+  .hero__actions .btn { flex: 0 1 auto; width: auto; }
+  .btn--lg { width: auto; }
+  .selection__copy .btn { width: auto; }
+  .dimensions { grid-template-columns: repeat(2, 1fr); }
+  .pillars { grid-template-columns: repeat(2, 1fr); }
+  .final-cta__actions { flex-direction: row; justify-content: center; max-width: 720px; }
+  .curriculum__cta .btn { flex: 0 0 auto; }
+  .statement__cta .btn { width: auto; }
+}
+
+/* =============================================================
+   760px — tablets
+   ============================================================= */
+@media (min-width: 760px) {
+  .btn--lg { padding: 19px 32px; }
+  .hero { padding-top: clamp(140px, 16vw, 190px); }
+  .hero__title { font-size: clamp(2.6rem, 7.4vw, 3.9rem); }
+  .value__columns { grid-template-columns: 1fr auto 1fr; align-items: stretch; }
+  .value__divider { position: relative; display: block; width: 1px; min-height: 100%; }
+  .value__panel { padding: 34px 30px; }
+  .selection__stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .accordion .qa__q { font-size: 1rem; }
+  .footer__bottom { grid-template-columns: auto 1fr; align-items: center; }
+  .footer__legal { justify-items: end; text-align: right; }
+  .wa-float__label { display: inline; }
+  .week__panel-inner { padding-left: 26px; }
+  .topics { grid-template-columns: repeat(2, 1fr); gap: 8px 26px; }
+  .outcome { margin-top: 6px; }
+}
+
+/* =============================================================
+   980px — small laptops
+   ============================================================= */
+@media (min-width: 980px) {
+  .section { padding-block: clamp(96px, 9vw, 150px); }
+  .h-display { font-size: clamp(2.3rem, 4.3vw, 3.5rem); }
+  .h-display--sm { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+
+  /* Navigation */
+  .nav__links {
+    display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); margin-left: clamp(22px, 4vw, 54px);
+  }
+  .nav__link {
+    font-family: var(--font-label); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7); transition: color 0.35s var(--ease);
+  }
+  .nav__link:hover, .nav__link.is-active { color: #fff; }
+  .nav__link.is-active span::after { background: var(--electric-bright); opacity: 1; }
+  .nav__actions .btn--primary { display: inline-flex; }
+  .nav__burger { display: none; }
+  .mobile-menu { display: none; }
+
+  /* Hero */
+  .hero__inner { grid-template-columns: 1.08fr 0.92fr; align-items: center; gap: clamp(38px, 5vw, 76px); }
+  .hero__title { font-size: clamp(3rem, 4.6vw, 4.5rem); }
+  .hero__title .line--sub .line__i { font-size: 1.2rem; }
+  .hero__visual { grid-template-columns: 1fr; justify-items: center; gap: 0; }
+  .hero__portrait { aspect-ratio: 3 / 4; max-height: 66vh; width: 100%; }
+  .hero__insert { top: -30px; right: -22px; bottom: auto; width: 44%; max-width: 250px; }
+  .hero__panel {
+    position: absolute; left: -30px; bottom: 42px; width: min(320px, 84%); z-index: 4;
+  }
+  .scroll-cue { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; }
+  .hero__reassure { max-width: 40ch; }
+
+  /* Opportunity */
+  .split-head { grid-template-columns: 1.05fr 1fr; align-items: end; }
+  .dimensions { grid-template-columns: repeat(4, 1fr); }
+  .dimension { padding: 34px 26px 38px; }
+  .dimension__num { font-size: 3.6rem; }
+
+  /* Difference */
+  .different__wrap { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
+  .different__aside { position: sticky; top: 118px; }
+
+  /* Who */
+  .who__wrap { grid-template-columns: 0.95fr 1.05fr; align-items: start; }
+  .who__media { position: sticky; top: 118px; grid-template-columns: 1fr; }
+  .who__shot--small { display: block; margin: -70px 0 0 auto; width: 62%; }
+  .who__badge { right: auto; left: -26px; bottom: 30px; top: auto; }
+  .who__list { grid-template-columns: repeat(2, 1fr); }
+
+  /* Selection */
+  .selection__wrap { grid-template-columns: 1.08fr 0.92fr; align-items: center; }
+  .selection__copy .btn { margin-top: 30px; }
+
+  /* Curriculum */
+  .timeline { gap: 18px; }
+  .week { padding-left: 120px; }
+  .timeline__rail { left: 21px; }
+  .week__marker { left: 0; width: 43px; top: 30px; }
+  .week::before {
+    content: "0" attr(data-week);
+    position: absolute; left: 52px; top: 18px; width: 54px; text-align: center;
+    font-family: var(--font-display); font-size: 2.1rem; line-height: 1;
+    color: rgba(18, 61, 117, 0.22);
+    transition: color 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+  .week.is-open::before { color: var(--electric); transform: translateY(-3px); }
+  .week__head { grid-template-columns: 1fr auto; padding: 26px 28px; min-height: 86px; }
+  .week__index { display: none; }
+  .week__title { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 8px 26px; }
+  .week__kicker { margin: 0; min-width: 132px; }
+  .week__panel-inner { padding: 26px 26px 32px 22px; margin-left: 22px; }
+  .week__index--desktop { display: block; }
+
+  /* Convener deck */
+  .convener__head { grid-template-columns: 1fr auto; align-items: end; }
+  .convener__hint { align-self: end; }
+  .deck__stage { height: 560px; }
+  .deck__card--portrait { flex-direction: row; padding: 0; gap: 0; }
+  .deck__card--portrait .deck__card-media { height: 100%; width: 46%; border-radius: 0; }
+  .deck__card--portrait .deck__card-body { padding: 34px 30px; justify-content: center; }
+  .deck__card--portrait .deck__card-plate { top: 18px; left: 18px; right: auto; }
+  .deck__card:not(.deck__card--portrait) { padding: 40px 42px; }
+  .deck__card-body--full { padding-top: 62px; max-width: 46ch; }
+  .deck__controls { justify-content: flex-start; gap: 26px; }
+
+  /* FAQ */
+  .faq__wrap { grid-template-columns: 0.8fr 1.2fr; align-items: start; gap: 56px; }
+  .faq__aside { position: sticky; top: 118px; }
+
+  /* Process */
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .steps { position: relative; }
+  .step { padding: 30px 24px 32px; }
+  .step__num { margin-bottom: 20px; }
+}
+
+/* =============================================================
+   1200px — desktop
+   ============================================================= */
+@media (min-width: 1200px) {
+  .hero__inner { grid-template-columns: 1.12fr 0.88fr; }
+  .hero__title { font-size: 4.6rem; }
+  .hero__panel { left: -60px; bottom: 54px; width: 340px; }
+  .dimension__num { font-size: 4.2rem; }
+  .pillar { padding: 42px 38px 44px; }
+  .pillar h3 { font-size: 1.85rem; }
+  .pillars { gap: 24px; }
+  .statement__title { font-size: 3.4rem; }
+  .deck__stage { height: 600px; }
+  .wa-float { right: 26px; bottom: 26px; }
+  .to-top { right: 26px; bottom: 100px; }
+  .footer__wrap { grid-template-columns: 1.7fr 0.7fr 1fr 1fr; gap: 44px; }
+}
+
+/* =============================================================
+   1440px — wide desktop
+   ============================================================= */
+@media (min-width: 1440px) {
+  .hero__title { font-size: 5.1rem; }
+  .h-display { font-size: 3.6rem; }
+  .deck__stage { height: 620px; }
+}
+
+/* ---------- Very small screens ---------- */
+@media (max-width: 380px) {
+  body { font-size: 15px; }
+  .hero__title { font-size: 2rem; }
+  .brand__name { font-size: 0.95rem; }
+  .brand__tag { font-size: 8px; letter-spacing: 0.22em; }
+  .stat__value { font-size: 2.2rem; }
+  .deck__card { padding: 18px; }
+}
+
+/* ---------- Short / landscape phones ---------- */
+@media (max-height: 700px) and (orientation: landscape) {
+  .hero { min-height: auto; align-items: flex-start; }
+  .hero__portrait { max-height: 46vh; }
+  .deck__stage { height: 460px; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .nav, .wa-float, .to-top, .scroll-progress, .grain, .ticker, .mobile-menu { display: none !important; }
+  .section, .hero { padding-block: 24px; }
+  body { color: #000; }
+}
+
+/* ---------- 1100px+ · chapter gutter ---------- */
+@media (min-width: 1100px) {
+  .chapter { display: flex; }
+}

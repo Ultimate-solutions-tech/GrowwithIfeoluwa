@@ -1,0 +1,142 @@
+/* =============================================================
+   animations.css · reveal choreography, micro-motion, reduced motion
+   ============================================================= */
+
+/* ---------- Reveal system (Intersection Observer driven) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.85s var(--ease-out),
+    transform 0.85s var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+.reveal--left { transform: translateX(-30px); }
+.reveal--right { transform: translateX(30px); }
+.reveal--scale { transform: scale(0.94); }
+.reveal.is-hidden { opacity: 0; }
+
+/* Text masking for display headlines */
+.mask-line { display: block; overflow: hidden; }
+.mask-line > span {
+  display: block;
+  transform: translateY(102%);
+  transition: transform 1s var(--ease-out);
+}
+.is-in .mask-line > span { transform: translateY(0); }
+
+/* ---------- Ambient / decorative loops ---------- */
+@keyframes glowShift {
+  0%, 100% { opacity: 0.45; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 0.75; transform: translate3d(2%, -3%, 0) scale(1.06); }
+}
+
+@keyframes softFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Hero entrance chain */
+.hero .eyebrow,
+.hero__tagline,
+.hero__lede,
+.hero__actions,
+.hero__reassure,
+.hero__panel,
+.hero__portrait { opacity: 0; }
+.hero.is-ready .eyebrow { animation: softFadeUp 0.9s var(--ease-out) 0.05s forwards; }
+.hero.is-ready .hero__tagline { animation: softFadeUp 0.9s var(--ease-out) 0.42s forwards; }
+.hero.is-ready .hero__lede { animation: softFadeUp 0.9s var(--ease-out) 0.52s forwards; }
+.hero.is-ready .hero__actions { animation: softFadeUp 0.9s var(--ease-out) 0.62s forwards; }
+.hero.is-ready .hero__reassure { animation: softFadeUp 0.9s var(--ease-out) 0.7s forwards; }
+.hero.is-ready .hero__panel { animation: softFadeUp 1s var(--ease-out) 0.32s forwards; }
+.hero.is-ready .hero__portrait { animation: portraitIn 1.4s var(--ease-out) 0.15s forwards; }
+@keyframes portraitIn {
+  from { opacity: 0; transform: translateY(34px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+/* Reveal utility inside hero must not double-animate */
+.hero .reveal { transition: none; }
+.hero.is-ready .reveal { opacity: 1; transform: none; }
+
+/* ---------- Interactive micro-motion ---------- */
+.magnetic { transition: transform 0.32s var(--ease-out), box-shadow 0.35s var(--ease); }
+
+.btn--primary.is-pressed { transform: scale(0.97); }
+
+.tilt { transform-style: preserve-3d; }
+.tilt > * { transform: translateZ(0); }
+
+/* Pillar inner lift on hover */
+.pillar:hover h3,
+.pillar:hover .pillar__desc { transform: translateZ(14px); }
+
+/* Timeline week hover */
+.week__head { transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease),
+  color 0.45s var(--ease), box-shadow 0.45s var(--ease), transform 0.45s var(--ease); }
+
+/* Number counters */
+.stat__value { font-variant-numeric: tabular-nums; }
+.js-count { display: inline-block; }
+
+/* Selection section ambient */
+.selection__orb--1 { animation: glowShift 16s ease-in-out infinite; }
+.selection__orb--2 { animation: glowShift 21s ease-in-out infinite reverse; }
+
+/* Statement section */
+.statement__list li { opacity: 0; transform: translateY(16px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+.statement__list.is-in li { opacity: 1; transform: none; }
+.statement__list.is-in li:nth-child(1) { transition-delay: 0.05s; }
+.statement__list.is-in li:nth-child(2) { transition-delay: 0.16s; }
+.statement__list.is-in li:nth-child(3) { transition-delay: 0.27s; }
+.statement__list.is-in li:nth-child(4) { transition-delay: 0.38s; }
+
+/* Nav link underline motion */
+.nav__link { position: relative; }
+.nav__link span { position: relative; display: block; }
+.nav__link span::after {
+  content: ""; position: absolute; left: 0; bottom: -6px; width: 100%; height: 1px;
+  background: currentColor; opacity: 0.5;
+  transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease);
+}
+.nav__link:hover span::after,
+.nav__link.is-active span::after { transform: scaleX(1); transform-origin: left; }
+
+/* Skeleton-safe no-JS fallback: if JS fails, content must still be visible */
+.no-js .reveal,
+.no-js .hero .eyebrow,
+.no-js .hero__tagline,
+.no-js .hero__lede,
+.no-js .hero__actions,
+.no-js .hero__reassure,
+.no-js .hero__panel,
+.no-js .hero__portrait,
+.no-js .statement__list li {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.no-js .hero__title .line__i { opacity: 1; transform: none; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal,
+  .hero .eyebrow, .hero__tagline, .hero__lede, .hero__actions,
+  .hero__reassure, .hero__panel, .hero__portrait, .statement__list li {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero__title .line__i { opacity: 1 !important; transform: none !important; }
+  .ticker__track { animation: none !important; }
+  .hero__canvas { display: none; }
+  .final-cta__ring { display: none; }
+}
